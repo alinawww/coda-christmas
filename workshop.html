@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Santa's workshop</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<main id="app"></main>
+<script src="token.js"></script>
+<script>
+const BLOB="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";
+const SHA1="df3bc6fcec44da320c4167b47789ab5ba50d877d";
+
+const $=id=>document.getElementById(id);
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function decrypt(pass){
+  const all=unb64(BLOB);
+  const m=await crypto.subtle.importKey("raw",new TextEncoder().encode(pass),"PBKDF2",false,["deriveKey"]);
+  const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:all.slice(0,16),iterations:100000,hash:"SHA-256"},m,{name:"AES-GCM",length:256},false,["decrypt"]);
+  const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:all.slice(16,28)},key,all.slice(28));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+
+const t=readToken();
+if(!t || t.role!=="santa"){
+  $("app").innerHTML=`<section class="card"><h1>403: not Santa</h1>
+    <p>Nice try. This attempt has been added to the list.</p></section>`;
+} else {
+  $("app").innerHTML=`<form class="card" id="lock">
+    <h1>The naughty list is sealed</h1>
+    <p class="soft">AES-GCM, with the key derived from a passphrase using PBKDF2.</p>
+    <p>Passphrase SHA-1:<br><code>${SHA1}</code></p>
+    <p><strong>Hint:</strong> The channel you never want to see light up on a Friday afternoon. One word, lowercase.</p>
+    <label>Sealed list<textarea rows="4" readonly>${BLOB}</textarea></label>
+    <label>Passphrase<input id="pw" autocomplete="off" autocapitalize="none"></label>
+    <button>Break the seal</button>
+    <p class="msg" id="msg" role="status"></p>
+  </form>`;
+  $("lock").onsubmit=async e=>{
+    e.preventDefault();
+    let data;
+    try{ data=await decrypt($("pw").value.trim()); }
+    catch(err){ $("msg").textContent="The seal holds. Try a wordlist, or a Dutch colleague."; return; }
+    showList(data);
+  };
+}
+
+function showList(d){
+  // Edits live in this browser only. BLOB in the key means a new list starts fresh.
+  const KEY="xmas_removed_"+BLOB.slice(0,16);
+  let removed=[];
+  try{ removed=JSON.parse(localStorage.getItem(KEY))||[]; }catch(e){}
+  $("app").innerHTML=`<section class="card">
+    <h1>The naughty list</h1>
+    <p>Coda Christmas Amsterdam, 2026. You have edit rights now. Take yourself off, then email the names that are left.</p>
+    <p class="soft" id="count" role="status"></p>
+    <ul class="list" id="names"></ul>
+    <a class="button" id="mail">Email the remaining names</a>
+    <button class="plain" id="copy">Copy the remaining names</button>
+    <button class="plain" id="reset">Put everyone back</button>
+  </section>`;
+  const left=()=>d.names.filter((_,i)=>!removed.includes(i));
+  const text=()=>left().map(p=>"- "+p.name).join("\r\n")||"(nobody, suspiciously)";
+  const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(removed)); }catch(e){} render(); };
+  function render(){
+    const n=left().length;
+    $("count").textContent=n===0?"Nobody left. Very suspicious.":n+(n===1?" name":" names")+" on the list";
+    $("names").replaceChildren(...d.names.flatMap((p,i)=>{
+      if(removed.includes(i)) return [];
+      const li=document.createElement("li"), who=document.createElement("div");
+      const name=document.createElement("strong"); name.textContent=p.name; who.append(name);
+      if(p.offence){ const o=document.createElement("span"); o.className="soft"; o.textContent=p.offence; who.append(o); }
+      const b=document.createElement("button"); b.className="plain"; b.textContent="Remove";
+      b.setAttribute("aria-label","Remove "+p.name);
+      b.onclick=()=>{ removed.push(i); save(); };
+      li.append(who,b); return [li];
+    }));
+    $("reset").hidden=!removed.length;
+    $("mail").href="mailto:"+d.email+"?subject="+encodeURIComponent("Naughty list, updated")+
+      "&body="+encodeURIComponent("I hacked the naughty list. These names are still on it:\r\n\r\n"+text()+"\r\n");
+  }
+  $("reset").onclick=()=>{ removed=[]; save(); };
+  $("copy").onclick=async e=>{
+    const b=e.currentTarget;
+    try{ await navigator.clipboard.writeText(text()); b.textContent="Copied"; }
+    catch(err){ b.textContent="Couldn't copy, use the email button"; }
+    setTimeout(()=>b.textContent="Copy the remaining names",2000);
+  };
+  render();
+}
+</script>
+<script src="scene.js"></script>
+</body></html>

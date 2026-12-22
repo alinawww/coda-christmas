@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coda Christmas Amsterdam</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<!-- TODO: remove the reindeer's login before Christmas Eve -->
+<main class="hero">
+<div>
+ <h1>Unwrap Christmas</h1>
+ <p class="lead">with <span>Coda Amsterdam</span></p>
+</div>
+<form class="card glass" onsubmit="return go()">
+ <strong>Admin portal</strong>
+ <p class="soft">Elves and reindeer only. This is a game, so never type a real password here.</p>
+ <label>Username<input id="u" autocomplete="off" autocapitalize="none"></label>
+ <label>Password<input id="p" type="password"></label>
+ <button>Log in</button>
+ <p class="msg" id="m" role="status"></p>
+</form>
+</main>
+<script>
+const U="cnVkb2xwaA==", P="c3Ryb29wd2FmZWw=";
+const sass=["Wrong. That's going on your record.","Still wrong. The elves are laughing.","Have you tried looking at the source?","Coal. You're getting coal."];
+let n=0;
+function go(){
+  if(u.value===atob(U) && p.value===atob(P)){
+    // Session token. Encoded, so it's definitely secure.
+    document.cookie="xmas_token="+btoa(JSON.stringify({user:u.value,role:"elf"}))+"; SameSite=Lax";
+    location.href="portal.html";
+  } else { m.textContent=sass[n++%sass.length]; }
+  return false;
+}
+</script>
+<script src="scene.js"></script>
+</body></html>

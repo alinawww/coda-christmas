@@ -1,0 +1,82 @@
+@font-face{font-family:Outfit;src:url(outfit.woff2) format("woff2");font-weight:300 700;font-display:swap}
+*{box-sizing:border-box}
+:root{
+  --ink:#1f2226;--soft:#566a6c;--mist:#f4f6f6;--line:#c7d0d1;--green:#05e27e;--blue:#006be5;
+  --warm:linear-gradient(90deg,#ffe27a,#ff9d7a 55%,#ff5fd0);
+  --cool:linear-gradient(90deg,#05e27e,#7fe9ff);
+}
+body{
+  margin:0;min-height:100vh;padding:0 0 14rem;position:relative;overflow-x:hidden;
+  color:var(--ink);font:1rem/1.5 sofia-pro,Outfit,system-ui,sans-serif;
+  background:linear-gradient(#15181c,#2b4152) no-repeat #15181c;
+}
+.strip{
+  position:relative;z-index:2;display:flex;gap:1.6rem;padding:.6rem 1.2rem;
+  background:var(--ink);color:#fff;font-size:.875rem;
+}
+.strip span:first-child{margin-right:auto}
+.bar{
+  position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;
+  max-width:1180px;margin:1.4rem auto 0;width:calc(100% - 2rem);padding:.7rem .8rem .7rem 1.4rem;
+  background:#fff;border-radius:99px;
+}
+.brand{display:flex;align-items:center;gap:.6rem;color:var(--ink);font-size:1.4rem;font-weight:500;text-decoration:none}
+.help{padding:.65rem 1.3rem;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none}
+.help:hover{background:#3a4148}
+
+main{position:relative;z-index:2;max-width:640px;margin:3.5rem auto 0;padding:0 1rem}
+main.hero{
+  max-width:1000px;display:grid;grid-template-columns:1fr 380px;gap:3rem;align-items:center;color:#fff;
+}
+.hero h1{font-size:clamp(3rem,7.5vw,5rem);line-height:.95;margin:0}
+.lead{margin:.8rem 0 0;font-size:1.9rem;font-weight:300;line-height:1.2}
+.lead span{background:var(--warm);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.card{background:#fff;border-radius:24px;padding:2rem;margin:0 0 1rem}
+.glass{background:#ffffff1f;border:2px solid #ffffff40;backdrop-filter:blur(12px);margin:0;padding:1.5rem}
+.glass .soft{color:#fff}
+h1{margin:0 0 .4rem;font-size:2rem;font-weight:600;line-height:1.2;text-wrap:balance}
+strong{font-weight:600}
+p{margin:.6rem 0}
+.card>:first-child{margin-top:0}
+.card>:last-child{margin-bottom:0}
+.soft{color:var(--soft);font-size:.95rem}
+label{display:block;font-weight:600;margin-top:1rem}
+input,textarea{
+  width:100%;padding:.9rem 1rem;margin-top:.35rem;border:1px solid var(--line);border-radius:14px;
+  background:#fff;color:var(--ink);font:inherit;font-weight:400;
+}
+textarea{resize:vertical;background:var(--mist);font:.78rem/1.4 ui-monospace,Menlo,monospace}
+button,.button{
+  display:block;width:100%;padding:.8rem 1.4rem;margin-top:1rem;border:1px solid var(--ink);border-radius:99px;
+  background:var(--ink);color:#fff;font:inherit;font-weight:600;text-align:center;text-decoration:none;cursor:pointer;
+}
+button:hover,.button:hover{background:#3a4148}
+.plain{background:var(--mist);color:var(--ink);border-color:var(--line)}
+.plain:hover{background:var(--line)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.glass :focus-visible,.bar :focus-visible{outline-color:var(--green)}
+.msg{min-height:1.5em;margin:.8rem 0 0;color:#b4155f}
+.glass .msg{color:#ffe27a}
+code{font:.85em ui-monospace,Menlo,monospace;background:var(--mist);padding:.15em .45em;border-radius:6px;overflow-wrap:anywhere}
+.notice{border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--cool) border-box}
+[hidden]{display:none!important}
+
+.list{list-style:none;margin:1.2rem 0;padding:0}
+.list li{display:flex;align-items:center;gap:1rem;padding:.8rem 1.1rem;margin-bottom:.5rem;background:var(--mist);border-radius:16px}
+.list div{flex:1;min-width:0;overflow-wrap:anywhere}
+.list strong{display:block}
+.list button{width:auto;margin:0;padding:.45rem 1.1rem;font-size:.9rem;background:#fff}
+.list button:hover{background:var(--line)}
+
+#skyline{position:absolute;left:0;bottom:0;width:100%;height:11rem;z-index:0;pointer-events:none}
+#snow{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+
+@media(max-width:820px){
+  .strip span:not(:first-child){display:none}
+  main{margin-top:2rem}
+  main.hero{grid-template-columns:minmax(0,1fr);gap:2rem;max-width:480px}
+  .lead{font-size:1.5rem}
+  .card{padding:1.4rem}
+  .brand{font-size:1.15rem}
+}

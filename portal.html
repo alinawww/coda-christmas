@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Christmas portal</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<main id="c"></main>
+<script src="token.js"></script>
+<script>
+const t=readToken(), c=document.getElementById("c");
+if(!t){ location.replace("index.html"); }
+else if(t.role==="santa"){
+  c.innerHTML=`<section class="card">
+    <h1>Ho ho hello, Santa</h1>
+    <p>The workshop is open. The naughty list is where you left it.</p>
+    <a class="button" href="workshop.html">Enter the workshop</a>
+  </section>`;
+} else if(t.role==="elf"){
+  c.innerHTML=`<section class="card">
+    <h1>Welcome back, Rudolph</h1>
+    <p>You are signed in as <code>elf</code>.</p>
+    <p><strong>Next shift:</strong> gift wrapping, Amsterdam office. Bring your own tape.</p>
+  </section>
+  <section class="card notice">
+    <p><strong>The naughty list is restricted</strong></p>
+    <p>Only <code>santa</code> can open it. Your session token says you're an elf, and tokens never lie.</p>
+  </section>`;
+} else {
+  c.innerHTML=`<section class="card">
+    <h1>Your token got snowed on</h1>
+    <p>We can't read it, or we don't know that role. Check how it was encoded, or start again.</p>
+    <a class="button" href="index.html">Back to login</a>
+  </section>`;
+}
+</script>
+<script src="scene.js"></script>
+</body></html>

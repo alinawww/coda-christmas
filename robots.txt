@@ -1,0 +1,2 @@
+User-agent: Grinch
+Disallow: /workshop.html
