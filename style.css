@@ -60,6 +60,14 @@ button:hover,.button:hover{background:#3a4148}
 .glass .msg{color:#ffe27a}
 code{font:.85em ui-monospace,Menlo,monospace;background:var(--mist);padding:.15em .45em;border-radius:6px;overflow-wrap:anywhere}
 .notice{border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--cool) border-box}
+.tip{display:flex;align-items:center;gap:1.1rem;margin:1.1rem 0;padding:1.1rem 1.3rem;border:2px dashed var(--green);border-radius:24px;background:#eafcf3}
+.tip strong{font-size:1.2rem}
+.tip p{margin:.25rem 0 0}
+.peek{flex:none;font-size:2.6rem;line-height:1;white-space:nowrap}
+.peek span{display:inline-block;margin-left:-.25em;animation:peek 2.4s ease-in-out infinite}
+@keyframes peek{0%,60%,100%{transform:none}70%,90%{transform:rotate(-12deg)}80%{transform:rotate(12deg)}}
+@media(prefers-reduced-motion:reduce){.peek span{animation:none}}
+@media(max-width:480px){.tip{flex-direction:column;text-align:center;gap:.6rem}}
 [hidden]{display:none!important}
 
 .list{list-style:none;margin:1.2rem 0;padding:0}
