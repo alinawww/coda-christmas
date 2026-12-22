@@ -4,7 +4,7 @@
     <div class="strip"><span>Largest naughty list in Amsterdam</span><span>Certified elves</span><span>Instant coal delivery</span></div>
     <header class="bar">
       <a class="brand" href="index.html"><svg width="26" height="30" viewBox="0 0 26 30" aria-hidden="true"><path d="M13 0 22 11H18L25 22H1L8 11H4Z" fill="#05e27e"/><rect x="10.5" y="22" width="5" height="7" rx="1.5" fill="#1f2226"/></svg>coda christmas</a>
-      <a class="help" href=".well-known/security.txt">Help</a>
+      <a class="help" href="security.txt">Help</a>
     </header>`);
 
   const gables = [

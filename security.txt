@@ -1,0 +1,5 @@
+Contact: the North Pole, Amsterdam branch (you know which desk)
+Expires: 2027-01-31T00:00:00.000Z
+Preferred-Languages: en, nl
+Policy: Bounties are paid in oliebollen. Reindeer are out of scope.
+Acknowledgments: Everyone who gets off the naughty list by their own hand.
