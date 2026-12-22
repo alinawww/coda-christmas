@@ -56,7 +56,8 @@ function showList(d){
     <p>Coda Christmas Amsterdam, 2026. You have edit rights now. Take yourself off, then email the names that are left.</p>
     <p class="soft" id="count" role="status"></p>
     <ul class="list" id="names"></ul>
-    <a class="button" id="mail">Email the remaining names</a>
+    <a class="button" id="gmail" target="_blank" rel="noopener">Email the remaining names (Gmail)</a>
+    <a class="button plain" id="mail">Use another email app</a>
     <button class="plain" id="copy">Copy the remaining names</button>
     <button class="plain" id="reset">Put everyone back</button>
   </section>`;
@@ -77,8 +78,10 @@ function showList(d){
       li.append(who,b); return [li];
     }));
     $("reset").hidden=!removed.length;
-    $("mail").href="mailto:"+d.email+"?subject="+encodeURIComponent("Naughty list, updated")+
-      "&body="+encodeURIComponent("I hacked the naughty list. These names are still on it:\r\n\r\n"+text()+"\r\n");
+    const to=encodeURIComponent(d.email), subject=encodeURIComponent("Naughty list, updated"),
+      body=encodeURIComponent("I hacked the naughty list. These names are still on it:\r\n\r\n"+text()+"\r\n");
+    $("gmail").href="https://mail.google.com/mail/?view=cm&fs=1&to="+to+"&su="+subject+"&body="+body;
+    $("mail").href="mailto:"+d.email+"?subject="+subject+"&body="+body;
   }
   $("reset").onclick=()=>{ removed=[]; save(); };
   $("copy").onclick=async e=>{
